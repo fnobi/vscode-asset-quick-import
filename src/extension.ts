@@ -10,7 +10,7 @@ const PATTERN = /\.(png|jpe?g|gif|svg|mp3|ogg|wav|mp4|webm)$/;
 
 export function activate(context: vscode.ExtensionContext) {
 
-	let disposable = vscode.commands.registerCommand('extension.assetquickimport', () => {
+	const disposable = vscode.commands.registerCommand('extension.assetquickimport', () => {
 		const editor = vscode.window.activeTextEditor;
 		if (!editor) {
 			vscode.window.showErrorMessage("Error: active editor is not found.");
