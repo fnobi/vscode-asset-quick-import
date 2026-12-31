@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    ignore:
+      # engines.vscode (^1.42.0) に合わせて固定しているので、手動で上げる
+      - dependency-name: "@types/vscode"
+      # engines の想定 (Node 22) に合わせるため、メジャー更新は手動で行う
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+      # typescript-eslint が対応するまで TypeScript のメジャー更新は保留
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+    groups:
+      dev-dependencies:
+        dependency-type: "development"
+        update-types: ["minor", "patch"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
